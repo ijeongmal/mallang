@@ -17,7 +17,7 @@ import { EmotionType, PersonaType, DailyLog, Accessory } from "./types";
 import MallangiCharacter from "./components/MallangiCharacter";
 import MindReport from "./components/MindReport";
 import MallangiStore from "./components/MallangiStore";
-import { playSquishSound, playWaxFractureSound, playBubblePopSound, playCustomEmotionSound } from "./utils/audio";
+import { playSquishSound, playWaxFractureSound, playBubblePopSound, playCustomEmotionSound, playCustomAsmrSound } from "./utils/audio";
 
 // Pre-populated local history logs to feed the calendar visually
 const PRE_POPULATED_LOGS: DailyLog[] = [
@@ -247,7 +247,7 @@ export default function App() {
       if (asmrType === "polish") {
          // Play actual crystalline wax shatter sizzle SFX
          if (soundEnabled) {
-           playWaxFractureSound();
+           playCustomAsmrSound("wax", playWaxFractureSound);
          }
 
          const polishSFX = [
@@ -261,7 +261,7 @@ export default function App() {
       } else {
          // Play actual soap bubble pop SFX
          if (soundEnabled) {
-           playBubblePopSound();
+           playCustomAsmrSound("bubble", playBubblePopSound);
          }
 
          const spaSFX = [

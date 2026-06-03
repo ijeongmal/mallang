@@ -340,3 +340,37 @@ export function playCustomEmotionSound(emotion: string, fallbackFn: () => void) 
   }
 }
 
+/**
+ * 5. Play custom uploaded ASMR sound files (wax.m4a, bubble.m4a).
+ * Falls back to high-fidelity synthesized procedural sound if the file is missing or fails to play.
+ */
+export function playCustomAsmrSound(type: "wax" | "bubble", fallbackFn: () => void) {
+  const soundMapping: Record<string, string> = {
+    wax: "wax.m4a",
+    bubble: "bubble.m4a"
+  };
+
+  const fileName = soundMapping[type];
+  if (!fileName) {
+    fallbackFn();
+    return;
+  }
+
+  try {
+    const audio = new Audio(`/sounds/${fileName}`);
+    audio.currentTime = 0; // Rewind for quick clicks
+    
+    const playPromise = audio.play();
+    if (playPromise !== undefined) {
+      playPromise.catch((err) => {
+        console.warn(`Custom ASMR sound '${fileName}' failed to play, executing synth fallback.`, err);
+        fallbackFn();
+      });
+    }
+  } catch (err) {
+    console.warn(`Could not play custom ASMR audio element '${fileName}', executing fallback.`, err);
+    fallbackFn();
+  }
+}
+
+
