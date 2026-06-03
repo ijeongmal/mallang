@@ -22,53 +22,53 @@ import { playSquishSound, playWaxFractureSound, playBubblePopSound, playCustomEm
 // Pre-populated local history logs to feed the calendar visually
 const PRE_POPULATED_LOGS: DailyLog[] = [
   {
-    date: "2026-05-02",
+    date: "2026-06-02",
     primaryEmotion: "happy",
     clickCounts: { 9: 10, 14: 15, 20: 8 },
     totalClicks: 33,
     journal: "날씨가 맑아서 기분이 아주 상쾌했던 날! 말랑이도 온종일 노란색으로 행복한 별을 터트렸답니다."
   },
   {
-    date: "2026-05-05",
+    date: "2026-06-05",
     primaryEmotion: "default",
     clickCounts: { 10: 5, 11: 4, 15: 12, 18: 3 },
     totalClicks: 24,
-    journal: "무난무난한 어린이날 휴일! 소파에 누워 말랑이를 쪼물쪼물거리니 세상 걱정이 다 사라졌습니다."
+    journal: "무난무난한 주말 휴일! 소파에 누워 말랑이를 쪼물쪼물거리니 세상 걱정이 다 사라졌습니다."
   },
   {
-    date: "2026-05-10",
+    date: "2026-06-10",
     primaryEmotion: "sad",
     clickCounts: { 8: 12, 13: 15, 21: 28 },
     totalClicks: 55,
     journal: "약속이 취소되어 조금 외로웠던 밤.. 파란 말랑이 볼을 쭈욱 늘렸더니 뚝뚝 떨어지는 눈물이 내 마음 같았습니다."
   },
   {
-    date: "2026-05-15",
+    date: "2026-06-15",
     primaryEmotion: "angry",
     clickCounts: { 14: 35, 15: 20, 19: 15 },
     totalClicks: 70,
     journal: "업무 수치가 꼬여서 쒸익쒸익 폭발할 뻔했던 오후! 분노의 말랑이 꼬집기로 빨갛게 달아오른 화를 겨우 식혔네요."
   },
   {
-    date: "2026-05-18",
+    date: "2026-06-18",
     primaryEmotion: "anxious",
     clickCounts: { 11: 18, 14: 25, 17: 12 },
     totalClicks: 55,
     journal: "중요한 발표를 앞두고 온몸이 사르르 떨리고 오들오들 불안했지만, 보라색 말랑이를 쓰다듬으며 마음의 안정을 찾았어요."
   },
   {
-    date: "2026-05-20",
+    date: "2026-06-20",
     primaryEmotion: "happy",
     clickCounts: { 12: 15, 18: 30, 22: 40 },
     totalClicks: 85,
     journal: "좋은 피드백을 한가득 받은 날! 보너스 노란 별이 뿅뿅 터졌고, 말랑이와 함께 폴짝폴짝 뛰어오르고 싶었답니다!"
   },
   {
-    date: "2026-05-22",
+    date: "2026-06-22",
     primaryEmotion: "default",
     clickCounts: { 9: 6, 12: 5, 18: 15 },
     totalClicks: 26,
-    journal: "금요일 오후, 주말을 앞두고 무거운 긴장이 풀리며 나른하게 말랑이의 하얗고 부드러운 볼을 주물렀습니다."
+    journal: "주말을 앞두고 무거운 긴장이 풀리며 나른하게 말랑이의 하얗고 부드러운 볼을 주물렀습니다."
   }
 ];
 
@@ -200,9 +200,13 @@ export default function App() {
   const [asmrClicksRemaining, setAsmrClicksRemaining] = useState<number>(0);
   const [asmrClicksTotal, setAsmrClicksTotal] = useState<number>(0);
 
-  // Manage logs
+  // Manage logs from local storage or empty to start fresh based on actual user clicks
   const [logs, setLogs] = useState<DailyLog[]>(() => {
-    return PRE_POPULATED_LOGS;
+    try {
+      const saved = localStorage.getItem("mallangi_logs");
+      if (saved) return JSON.parse(saved);
+    } catch (e) {}
+    return [];
   });
 
   const [currentLog, setCurrentLog] = useState<DailyLog>(() => {
@@ -215,6 +219,25 @@ export default function App() {
       journal: "오늘은 오순도순 말랑이를 쪼물거리며 감정을 조율하기 시작했습니다!"
     };
   });
+
+  const [sessionClicks, setSessionClicks] = useState<Record<string, number>>(() => {
+    try {
+      const saved = localStorage.getItem("mallangi_session_clicks");
+      if (saved) {
+        return JSON.parse(saved);
+      }
+    } catch (e) {}
+    // Start completely clean (0 clicks)
+    return { default: 0, sad: 0, angry: 0, anxious: 0, happy: 0 };
+  });
+
+  useEffect(() => {
+    localStorage.setItem("mallangi_session_clicks", JSON.stringify(sessionClicks));
+  }, [sessionClicks]);
+
+  useEffect(() => {
+    localStorage.setItem("mallangi_logs", JSON.stringify(logs));
+  }, [logs]);
 
   // Track clicks & give candy points
   const handleMallangiSquish = () => {
@@ -321,6 +344,14 @@ export default function App() {
 
     // Update current hour log
     const nowHour = new Date().getHours();
+    setSessionClicks((prev) => {
+      const currentVal = prev[currentEmotion] || 0;
+      return {
+        ...prev,
+        [currentEmotion]: currentVal + 1
+      };
+    });
+
     setCurrentLog((prev) => {
       const updatedCounts = { ...prev.clickCounts };
       updatedCounts[nowHour] = (updatedCounts[nowHour] || 0) + 1;
@@ -521,17 +552,17 @@ export default function App() {
 
         {/* Progress bar visual indicators from High Density styling */}
         <div className="w-full max-w-md grid grid-cols-4 gap-2 pt-2">
-          <div className="h-1 bg-[#E8E4D9] rounded-full overflow-hidden">
-            <div className="w-[70%] h-full bg-[#FFB7B2]"></div>
+          <div className="h-1.5 bg-[#E8E4D9]/60 rounded-full overflow-hidden" title={`슬픔(시무룩) 터치: ${sessionClicks.sad || 0}회`}>
+            <div className="h-full bg-[#88BFFE] transition-all duration-300" style={{ width: `${Math.min(100, sessionClicks.sad || 0)}%` }}></div>
           </div>
-          <div className="h-1 bg-[#E8E4D9] rounded-full overflow-hidden">
-            <div className="w-[40%] h-full bg-[#B2E2F2]"></div>
+          <div className="h-1.5 bg-[#E8E4D9]/60 rounded-full overflow-hidden" title={`분노(흥흥) 터치: ${sessionClicks.angry || 0}회`}>
+            <div className="h-full bg-[#FA758F] transition-all duration-300" style={{ width: `${Math.min(100, sessionClicks.angry || 0)}%` }}></div>
           </div>
-          <div className="h-1 bg-[#E8E4D9] rounded-full overflow-hidden">
-            <div className="w-[90%] h-full bg-[#E2F0CB]"></div>
+          <div className="h-1.5 bg-[#E8E4D9]/60 rounded-full overflow-hidden" title={`불안(안절부절) 터치: ${sessionClicks.anxious || 0}회`}>
+            <div className="h-full bg-[#B794FC] transition-all duration-300" style={{ width: `${Math.min(100, sessionClicks.anxious || 0)}%` }}></div>
           </div>
-          <div className="h-1 bg-[#E8E4D9] rounded-full overflow-hidden">
-            <div className="w-[20%] h-full bg-[#FFD1DC]"></div>
+          <div className="h-1.5 bg-[#E8E4D9]/60 rounded-full overflow-hidden" title={`기쁨(룰루랄라) 터치: ${sessionClicks.happy || 0}회`}>
+            <div className="h-full bg-[#FCD24E] transition-all duration-300" style={{ width: `${Math.min(100, sessionClicks.happy || 0)}%` }}></div>
           </div>
         </div>
       </div>
@@ -621,6 +652,7 @@ export default function App() {
                     onChangePersona={setSelectedPersona}
                     candyBalance={candyBalance}
                     addCandy={(amt) => setCandyBalance((prev) => prev + amt)}
+                    sessionClicks={sessionClicks}
                   />
                 </motion.div>
               )}

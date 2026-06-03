@@ -10,6 +10,7 @@ interface MindReportProps {
   onChangePersona: (persona: PersonaType) => void;
   candyBalance: number;
   addCandy: (amount: number) => void;
+  sessionClicks: Record<string, number>;
 }
 
 const PERSONAS: { [key in PersonaType]: PersonaConfig } = {
@@ -57,21 +58,39 @@ export default function MindReport({
   selectedPersona,
   onChangePersona,
   candyBalance,
-  addCandy
+  addCandy,
+  sessionClicks
 }: MindReportProps) {
   const [reportText, setReportText] = useState<string>("");
   const [loading, setLoading] = useState<boolean>(false);
   const [selectedDay, setSelectedDay] = useState<DailyLog | null>(null);
   const [showPersonaModal, setShowPersonaModal] = useState<boolean>(false);
 
-  // May 2026 dates generator for Calendar version monthly recap
+  // Find the user's actual most clicked emotion
+  const getMostClickedEmotion = (): EmotionType => {
+    let maxEmo: EmotionType = "default";
+    let maxVal = 0;
+    const emotions: EmotionType[] = ["sad", "angry", "anxious", "happy"];
+    emotions.forEach((emo) => {
+      const val = sessionClicks[emo] || 0;
+      if (val > maxVal) {
+        maxVal = val;
+        maxEmo = emo;
+      }
+    });
+    return maxEmo;
+  };
+
+  const mostClicked = getMostClickedEmotion();
+
+  // June 2026 dates generator for Calendar version monthly recap
   const generateMonthGrid = () => {
-    // 2026-05 starts on Friday (5)
-    const daysInMonth = 31;
-    const startOffset = 5; // Friday offset
+    // 2026-06 starts on Monday (1)
+    const daysInMonth = 30;
+    const startOffset = 1; // Monday offset
     const grid: { dayNum: number | null; log: DailyLog | null; fullDate: string | null }[] = [];
 
-    // Empty cells for alignment before May 1st
+    // Empty cells for alignment before June 1st
     for (let i = 0; i < startOffset; i++) {
       grid.push({ dayNum: null, log: null, fullDate: null });
     }
@@ -79,13 +98,30 @@ export default function MindReport({
     // Populate actual days
     for (let day = 1; day <= daysInMonth; day++) {
       const dayStr = day < 10 ? `0${day}` : `${day}`;
-      const dateStr = `2026-05-${dayStr}`;
+      const dateStr = `2026-06-${dayStr}`;
       
       // Match logs with dates
-      const foundLog = logs.find((l) => l.date === dateStr);
+      let foundLog = logs.find((l) => l.date === dateStr);
+      
+      if (foundLog && foundLog.totalClicks > 0 && mostClicked !== "default") {
+        // Dynamically reflect the user's actual favorite/most-clicked emotion color
+        foundLog = {
+          ...foundLog,
+          primaryEmotion: mostClicked
+        };
+      } else if (dateStr === currentLog.date && currentLog.totalClicks > 0 && mostClicked !== "default") {
+        // Today's actual active log, only color if clicked
+        foundLog = {
+          ...currentLog,
+          primaryEmotion: mostClicked
+        };
+      } else {
+        foundLog = null;
+      }
+
       grid.push({
         dayNum: day,
-        log: foundLog || null,
+        log: foundLog,
         fullDate: dateStr
       });
     }
@@ -137,53 +173,11 @@ export default function MindReport({
   return (
     <div className="space-y-6 pb-20 font-sans">
       
-      {/* 🧾 마음 보고서 메인 헤더 & 페르소나 트리거 버튼 */}
-      <div className="bg-white rounded-3xl p-5 shadow-[0_8px_30px_rgb(0,0,0,0.02)] border border-[#F2EDE4]/60 flex items-center justify-between">
-        <div className="flex items-center space-x-3">
-          <span className="text-3xl select-none leading-none">{PERSONAS[selectedPersona].avatar}</span>
-          <div>
-            <span className="text-[10px] text-amber-600 font-bold uppercase tracking-wider font-mono">Current Persona</span>
-            <h1 className="text-base font-bold text-[#3C3A36] flex items-center gap-1.5 leading-tight">
-              말랑이 말투: <span className="text-amber-700 font-semibold">{PERSONAS[selectedPersona].title.split(" ")[1]}</span>
-            </h1>
-          </div>
-        </div>
-        
-        {/* 아주 직관적인 작은 세부 버튼 (말투 변경 💬) */}
-        <button
-          onClick={() => setShowPersonaModal(true)}
-          className="flex items-center space-x-1.5 px-3 py-1.5 bg-[#FBF9F5] hover:bg-amber-50 active:scale-95 text-[#625E56] border border-[#ECE6DA] text-xs font-semibold rounded-2xl shadow-sm transition-all cursor-pointer"
-        >
-          <span>말투 변경 💬</span>
-        </button>
-      </div>
-
-      {/* Selected Persona Welcome Card (Cozy reactive bubble) */}
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={selectedPersona}
-          initial={{ opacity: 0, y: 5 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -5 }}
-          className={`p-4 rounded-3xl border text-xs leading-relaxed flex items-start space-x-3.5 shadow-sm ${PERSONAS[selectedPersona].accent}`}
-        >
-          <span className="text-2xl leading-none select-none">{PERSONAS[selectedPersona].avatar}</span>
-          <div className="space-y-1">
-            <span className="font-bold text-[11px] block text-gray-800">
-              {PERSONAS[selectedPersona].title}의 다정한 한마디
-            </span>
-            <p className="text-gray-700 font-sans italic">
-              "{PERSONAS[selectedPersona].greeting}"
-            </p>
-          </div>
-        </motion.div>
-      </AnimatePresence>
-
-      {/* 1. 최상단: 말랑 마음 캘린더 */}
+      {/* 1. 최상단: 말랑 마음 캘린더 (6월 리캡) */}
       <div className="bg-white rounded-3xl p-5 shadow-[0_8px_30px_rgb(0,0,0,0.02)] border border-[#F2EDE4]/60 space-y-4">
         <div className="flex items-center space-x-2">
           <Calendar className="w-5 h-5 text-amber-500" />
-          <h2 className="text-base font-semibold text-[#3C3A36]">말랑 마음 캘린더 (5월 리캡)</h2>
+          <h2 className="text-base font-semibold text-[#3C3A36]">말랑 마음 캘린더 (6월 리캡)</h2>
         </div>
         
         <p className="text-xs text-[#7A756D] leading-relaxed">
@@ -360,6 +354,48 @@ export default function MindReport({
           </div>
         </div>
       </div>
+
+      {/* 🧾 마음 보고서 메인 헤더 & 페르소나 트리거 버튼 */}
+      <div className="bg-white rounded-3xl p-5 shadow-[0_8px_30px_rgb(0,0,0,0.02)] border border-[#F2EDE4]/60 flex items-center justify-between">
+        <div className="flex items-center space-x-3">
+          <span className="text-3xl select-none leading-none">{PERSONAS[selectedPersona].avatar}</span>
+          <div>
+            <span className="text-[10px] text-amber-600 font-bold uppercase tracking-wider font-mono">Current Persona</span>
+            <h1 className="text-base font-bold text-[#3C3A36] flex items-center gap-1.5 leading-tight">
+              말랑이 말투 설정: <span className="text-amber-700 font-semibold">{PERSONAS[selectedPersona].title.split(" ")[1]}</span>
+            </h1>
+          </div>
+        </div>
+        
+        {/* 아주 직관적인 작은 세부 버튼 (말투 변경 💬) */}
+        <button
+          onClick={() => setShowPersonaModal(true)}
+          className="flex items-center space-x-1.5 px-3 py-1.5 bg-[#FBF9F5] hover:bg-amber-50 active:scale-95 text-[#625E56] border border-[#ECE6DA] text-xs font-semibold rounded-2xl shadow-sm transition-all cursor-pointer"
+        >
+          <span>말투 변경 💬</span>
+        </button>
+      </div>
+
+      {/* Selected Persona Welcome Card (Cozy reactive bubble) */}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={selectedPersona}
+          initial={{ opacity: 0, y: 5 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -5 }}
+          className={`p-4 rounded-3xl border text-xs leading-relaxed flex items-start space-x-3.5 shadow-sm ${PERSONAS[selectedPersona].accent}`}
+        >
+          <span className="text-2xl leading-none select-none">{PERSONAS[selectedPersona].avatar}</span>
+          <div className="space-y-1">
+            <span className="font-bold text-[11px] block text-gray-800">
+              {PERSONAS[selectedPersona].title}의 다정한 한마디
+            </span>
+            <p className="text-gray-700 font-sans italic">
+              "{PERSONAS[selectedPersona].greeting}"
+            </p>
+          </div>
+        </motion.div>
+      </AnimatePresence>
 
       {/* 3. 최하단: 말랑 주별 기분 리포트 */}
       <div className="bg-white rounded-3xl p-5 shadow-[0_8px_30px_rgb(0,0,0,0.02)] border border-[#F2EDE4]/60 space-y-4">

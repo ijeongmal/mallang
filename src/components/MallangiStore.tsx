@@ -47,7 +47,7 @@ export default function MallangiStore({
   asmrClicksRemaining = 0,
   asmrClicksTotal = 0
 }: MallangiStoreProps) {
-  const [activeTab, setActiveTab] = useState<"items" | "asmr">("items");
+  const [activeTab, setActiveTab] = useState<"items" | "asmr">("asmr");
 
   const startAsmrCare = (activity: ASMRActivity) => {
     if (candyBalance < activity.price) {
@@ -65,17 +65,6 @@ export default function MallangiStore({
       {/* Tab Select Pill Slider */}
       <div className="flex bg-[#F2EDE4]/50 p-1 rounded-2xl border border-[#F2EDE4]/20">
         <button
-          onClick={() => setActiveTab("items")}
-          className={`flex-1 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center space-x-1.5 ${
-            activeTab === "items"
-              ? "bg-white text-[#3C3A36] shadow-sm font-extrabold"
-              : "text-[#7A756D] hover:text-[#3C3A36]"
-          }`}
-        >
-          <ShoppingBag className="w-3.5 h-3.5 text-amber-500" />
-          <span>말랑이 분장실</span>
-        </button>
-        <button
           onClick={() => setActiveTab("asmr")}
           className={`flex-1 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center space-x-1.5 ${
             activeTab === "asmr"
@@ -85,6 +74,17 @@ export default function MallangiStore({
         >
           <Scissors className="w-3.5 h-3.5 text-rose-500" />
           <span>왁스 & 팩 미용 ASMR</span>
+        </button>
+        <button
+          onClick={() => setActiveTab("items")}
+          className={`flex-1 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center space-x-1.5 ${
+            activeTab === "items"
+              ? "bg-white text-[#3C3A36] shadow-sm font-extrabold"
+              : "text-[#7A756D] hover:text-[#3C3A36]"
+          }`}
+        >
+          <ShoppingBag className="w-3.5 h-3.5 text-amber-500" />
+          <span>말랑이 분장실</span>
         </button>
       </div>
 
