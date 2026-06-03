@@ -589,20 +589,6 @@ export default function App() {
         {/* Main centered viewport: Active tab panel */}
         <main className="flex-1 flex flex-col justify-start items-center p-4 lg:p-6 select-none relative w-full max-w-2xl mx-auto">
           
-          {/* Interactive sound notification toast alert balloon */}
-          <AnimatePresence>
-            {soundFeedback && (
-              <motion.div
-                initial={{ opacity: 0, y: 15, scale: 0.8 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -20, scale: 0.8 }}
-                className="absolute left-1/2 -translate-x-1/2 top-10 bg-slate-800 text-white font-mono text-xs font-bold px-3 py-1.5 rounded-full shadow-lg z-50 pointer-events-none tracking-wide text-center"
-              >
-                {soundFeedback}
-              </motion.div>
-            )}
-          </AnimatePresence>
-
           {/* Unified Dynamic Tab Rendering */}
           <div className="w-full">
             <AnimatePresence mode="wait">
