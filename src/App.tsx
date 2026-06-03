@@ -17,7 +17,7 @@ import { EmotionType, PersonaType, DailyLog, Accessory } from "./types";
 import MallangiCharacter from "./components/MallangiCharacter";
 import MindReport from "./components/MindReport";
 import MallangiStore from "./components/MallangiStore";
-import { playSquishSound, playWaxFractureSound, playBubblePopSound } from "./utils/audio";
+import { playSquishSound, playWaxFractureSound, playBubblePopSound, playCustomEmotionSound } from "./utils/audio";
 
 // Pre-populated local history logs to feed the calendar visually
 const PRE_POPULATED_LOGS: DailyLog[] = [
@@ -222,7 +222,9 @@ export default function App() {
 
     // Play actual physical synthesized rubber gummy squish sound only if there is no active wax/bubble coating left
     if (!hasActiveASMR) {
-      playSquishSound();
+      if (soundEnabled) {
+        playCustomEmotionSound(currentEmotion, playSquishSound);
+      }
     }
 
     // Satisfying rubbery gummy squishy sound cues
@@ -244,7 +246,9 @@ export default function App() {
     if (isASMR) {
       if (asmrType === "polish") {
          // Play actual crystalline wax shatter sizzle SFX
-         playWaxFractureSound();
+         if (soundEnabled) {
+           playWaxFractureSound();
+         }
 
          const polishSFX = [
            "파사삭! 💎",
@@ -256,7 +260,9 @@ export default function App() {
          sfx = `${baseRubber} ${polishSFX[Math.floor(Math.random() * polishSFX.length)]}`;
       } else {
          // Play actual soap bubble pop SFX
-         playBubblePopSound();
+         if (soundEnabled) {
+           playBubblePopSound();
+         }
 
          const spaSFX = [
            "뽁뽁! 🫧",

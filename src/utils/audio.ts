@@ -297,3 +297,46 @@ export function playBubblePopSound() {
     console.warn("Audio Context bubble pop failure:", err);
   }
 }
+
+/**
+ * 4. Play custom uploaded audio file based on the Mallangi's current emotion status.
+ * Supports .m4a, .mp3, .wav, and other web-native audio formats.
+ * Placed inside your /public/sounds/ directory, e.g., `/public/sounds/happy.mp3` or `/public/sounds/sad.m4a`
+ * It falls back smoothly to the high-fidelity synthesizer output if the custom files are not uploaded yet or blocked.
+ */
+export function playCustomEmotionSound(emotion: string, fallbackFn: () => void) {
+  // Map emotion keys to the desired filenames under public/sounds/ 
+  // You can freely change these filenames or extensions (.m4a, .mp3, etc.) on GitHub
+  const soundMapping: Record<string, string> = {
+    default: "default.mp3",
+    sad: "sad.m4a",
+    angry: "angry.mp3",
+    anxious: "anxious.mp3",
+    happy: "happy.mp3"
+  };
+
+  const fileName = soundMapping[emotion];
+  if (!fileName) {
+    fallbackFn();
+    return;
+  }
+
+  try {
+    // Vite serves everything in /public directly under the host root
+    const audio = new Audio(`/sounds/${fileName}`);
+    audio.currentTime = 0; // Rewind for fast double-clicks
+    
+    const playPromise = audio.play();
+    if (playPromise !== undefined) {
+      playPromise.catch((err) => {
+        // Fallback to synthesize sound if files don't exist yet on your server
+        console.warn(`Custom sound fileName '${fileName}' failed to play, executing synth fallback.`, err);
+        fallbackFn();
+      });
+    }
+  } catch (err) {
+    console.warn("Could not play custom audio element, executing fallback.", err);
+    fallbackFn();
+  }
+}
+
