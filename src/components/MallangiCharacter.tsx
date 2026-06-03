@@ -830,12 +830,6 @@ export default function MallangiCharacter({
                     />
                   ))}
                 </AnimatePresence>
-
-                <div className="absolute top-[8%] inset-x-0 flex justify-center z-20">
-                  <div className="bg-slate-800/90 text-white text-[8px] font-mono tracking-wider px-2.5 py-0.5 rounded-full shadow-md select-none animate-pulse">
-                    🕯️ 남은 흰색 왁스 코팅: {asmrClicksRemaining}개
-                  </div>
-                </div>
               </div>
             )}
 
@@ -870,15 +864,26 @@ export default function MallangiCharacter({
                     </motion.div>
                   ))}
                 </AnimatePresence>
-
-                <div className="absolute top-[8%] inset-x-0 flex justify-center z-20">
-                  <span className="text-[8px] tracking-widest font-mono text-white bg-blue-600/95 px-2.5 py-0.5 rounded-full select-none shadow-md animate-pulse">
-                    🫧 남은 온천 버블 에어캡: {asmrClicksRemaining}개
-                  </span>
-                </div>
               </div>
             )}
           </div>
+
+          {/* Floating ASMR status indicators (rendered OUTSIDE the clipped body so they float gorgeously) */}
+          {isASMR && asmrType === "polish" && (
+            <div className="absolute top-[-24px] inset-x-0 flex justify-center z-40 pointer-events-none">
+              <div className="bg-slate-800/90 text-white text-[10px] font-sans font-bold tracking-wider px-3 py-1 rounded-full shadow-lg select-none animate-pulse">
+                🕯️ 남은 흰색 왁스 코팅: {asmrClicksRemaining}개
+              </div>
+            </div>
+          )}
+
+          {isASMR && asmrType === "spa" && (
+            <div className="absolute top-[-24px] inset-x-0 flex justify-center z-40 pointer-events-none">
+              <span className="text-[10px] tracking-wide font-sans font-bold text-white bg-blue-600/95 px-3 py-1 rounded-full select-none shadow-lg animate-pulse">
+                🫧 남은 온천 버블 에어캡: {asmrClicksRemaining}개
+              </span>
+            </div>
+          )}
 
           {/* Render Equipped Accessories (UNCLIPPED, on top of body with natural parallax lag) */}
           {accessories
