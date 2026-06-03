@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 import { 
   Heart, 
   Sparkles, 
@@ -573,6 +574,7 @@ export default function App() {
   return (
     <div className="min-h-screen lg:h-screen lg:overflow-hidden bg-[#FDFBF7] text-[#444444] flex flex-col justify-between selection:bg-rose-100 font-sans antialiased">
       <Analytics />
+      <SpeedInsights />
       
       {/* 👑 Luxurious Cozy Top Navbar Drawer with High Density style */}
       <header className="sticky top-0 bg-[#FDFBF7]/85 backdrop-blur-xl border-b border-[#F0EDE5] z-50">
