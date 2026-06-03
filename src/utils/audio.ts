@@ -308,11 +308,11 @@ export function playCustomEmotionSound(emotion: string, fallbackFn: () => void) 
   // Map emotion keys to the desired filenames under public/sounds/ 
   // You can freely change these filenames or extensions (.m4a, .mp3, etc.) on GitHub
   const soundMapping: Record<string, string> = {
-    default: "default.mp3",
+    default: "default.m4a",
     sad: "sad.m4a",
-    angry: "angry.mp3",
-    anxious: "anxious.mp3",
-    happy: "happy.mp3"
+    angry: "angry.m4a",
+    anxious: "anxious.m4a",
+    happy: "happy.m4a"
   };
 
   const fileName = soundMapping[emotion];
