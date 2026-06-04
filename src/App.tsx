@@ -770,7 +770,7 @@ export default function App() {
               </p>
               <div className="flex flex-col gap-2 pt-2">
                 <a
-                  href="https://app.notion.com/p/0601-37278f07fffa80c1a0bce42ab75aa360"
+                  href="https://docs.google.com/forms/d/e/1FAIpQLSeW_3HFiV7rUXCU9gsSYDIeN-1rQDOTamm3RF6N8Z0BMup19w/viewform?pli=1"
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => {
