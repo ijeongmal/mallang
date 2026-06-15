@@ -758,7 +758,7 @@ export default function App() {
         )}
       </AnimatePresence>
 
-      {/* 📝 MALLANGI SURVEY MODAL */}
+      {/* 📝 MALLANGI PRE-REGISTRATION LANDING MODAL */}
       <AnimatePresence>
         {showSurveyModal && (
           <div className="fixed inset-0 bg-[#3C3A36]/60 backdrop-blur-md z-[9999] flex items-center justify-center p-4">
@@ -768,15 +768,15 @@ export default function App() {
               exit={{ scale: 0.9, opacity: 0 }}
               className="bg-white rounded-[32px] border border-[#E8E4D9] p-6 max-w-sm w-full shadow-2xl text-center space-y-4"
             >
-              <div className="text-4xl animate-pulse">💬✨💭</div>
-              <h3 className="text-base font-extrabold text-[#5D574F]">말랑이 경험은 어땠어?</h3>
+              <div className="text-4xl animate-pulse">🍬✨🎈</div>
+              <h3 className="text-base font-extrabold text-[#5D574F]">말랑말랑이 좋았다면?</h3>
               <p className="text-xs text-[#7A746B] leading-relaxed">
-                여러분의 생생한 경험과 피드백을 들려주세요.<br/>
-                주신 피드백으로 말랑이가 더 귀엽게 자랄 수 있어요!
+                지금 바로 <span className="font-extrabold text-[#FF8B94]">베타버전 사전예약</span>해 보세요!<br/>
+                손끝 시원한 말랑이와의 교감이 스마트폰 앱으로 곧 찾아옵니다.
               </p>
               <div className="flex flex-col gap-2 pt-2">
                 <a
-                  href="https://app.notion.com/p/0601-37278f07fffa80c1a0bce42ab75aa360"
+                  href="https://plugin-fluid-84693053.figma.site/"
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => {
@@ -785,7 +785,7 @@ export default function App() {
                   }}
                   className="w-full py-2.5 bg-[#FF8B94] text-white font-sans font-bold text-xs rounded-full shadow-md hover:bg-[#FFA6AF] transition-all cursor-pointer inline-flex items-center justify-center gap-1.5 animate-bounce hover:animate-none"
                 >
-                  <span>말해주기 💌</span>
+                  <span>사전예약 하러가기 💌</span>
                 </a>
                 <button
                   onClick={() => {
@@ -796,7 +796,7 @@ export default function App() {
                   }}
                   className="w-full py-2.5 bg-[#E1F5E8] hover:bg-[#D0EFE0] text-[#2E7D4E] border border-[#C5EBCE] font-sans font-bold text-xs rounded-full transition-all cursor-pointer inline-flex items-center justify-center gap-1.5"
                 >
-                  이미 했어 ✨
+                  이미 신청했어요 ✨
                 </button>
                 <button
                   onClick={() => {
