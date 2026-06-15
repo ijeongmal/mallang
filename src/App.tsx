@@ -772,7 +772,7 @@ export default function App() {
               <h3 className="text-base font-extrabold text-[#5D574F]">말랑말랑이 좋았다면?</h3>
               <p className="text-xs text-[#7A746B] leading-relaxed">
                 지금 바로 <span className="font-extrabold text-[#FF8B94]">베타버전 사전예약</span>해 보세요!<br/>
-                손끝 시원한 말랑이와의 교감이 스마트폰 앱으로 곧 찾아옵니다.
+                말랑이와의 교감이 스마트폰 앱으로 곧 찾아옵니다.
               </p>
               <div className="flex flex-col gap-2 pt-2">
                 <a
