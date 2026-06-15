@@ -161,8 +161,8 @@ export default function App() {
       price: 180,
       equipped: false,
       bought: false,
-      styleOffset: { top: "84px", left: "42px", width: "156px", height: "40px" },
-      image: `<svg viewBox="0 0 100 30" width="100%" height="100%"><path d="M8 6 L42 6 L38 23 L14 23 Z M58 6 L92 6 L86 23 L62 23 Z" fill="#0F172A" stroke="#FFFFFF" stroke-width="2.5" rx="4"/><rect x="42" y="9" width="16" height="5.5" fill="#0F172A"/></svg>`
+      styleOffset: { top: "101px", left: "30px", width: "180px", height: "54px" },
+      image: `<svg viewBox="0 0 100 30" width="100%" height="100%"><path d="M4 4 L44 4 L39 24 L8 24 Z M56 4 L96 4 L92 24 L61 24 Z" fill="#0F172A" stroke="#FFFFFF" stroke-width="2.5" rx="4"/><rect x="42" y="8" width="16" height="5.5" fill="#0F172A"/></svg>`
     },
     {
       id: "crown",
@@ -770,7 +770,7 @@ export default function App() {
               </p>
               <div className="flex flex-col gap-2 pt-2">
                 <a
-                  href="https://docs.google.com/forms/d/e/1FAIpQLSeW_3HFiV7rUXCU9gsSYDIeN-1rQDOTamm3RF6N8Z0BMup19w/viewform?pli=1"
+                  href="https://app.notion.com/p/0601-37278f07fffa80c1a0bce42ab75aa360"
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => {

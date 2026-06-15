@@ -16,30 +16,30 @@ interface MindReportProps {
 const PERSONAS: { [key in PersonaType]: PersonaConfig } = {
   pet: {
     type: "pet",
-    title: "🧸 애착 메이트",
+    title: "🧸 몽글 단짝 메이트",
     avatar: "🧸",
-    greeting: "오늘 너와 보낸 시간들 덕분에 온 몸이 몽글몽글해졌어. 지치고 외로울 때면 언제든 나를 꾹꾹 누르며 따뜻한 안정을 느껴봐!",
+    greeting: "오늘 너랑 가만히 교감하니까 내 마음도 한결 몽글몽글하고 따뜻해졌어. 마음이 복잡하고 지칠 때면 언제든지 나를 가볍게 꾹꾹 누르면서 다 말해줘! 난 늘 여기서 기다릴게.",
     accent: "text-amber-500 bg-amber-50 border-amber-200"
   },
   older_sister: {
     type: "older_sister",
-    title: "👩‍🦰 든든한 언니/누나",
+    title: "👩‍🦰 든든한 다정 절친",
     avatar: "👩‍🦰",
-    greeting: "힘들면 힘들다고 말을 하지, 꼭 이렇게 볼따구 주물럭거리며 참더라. 속 썩지 말고 훌훌 털어내. 언니(누나)가 항상 든든하게 네 편 서줄 테니까 걱정 붙들어 드셔!",
+    greeting: "고단하게 꾹 참다가 볼따구 쪼물거리면서 마음 풀고 있었구나? 힘들면 힘들다고 나쁜 감정 편하게 다 쏟아내도 돼! 편안하게 푹 자고 다 훌훌 날려버리자.",
     accent: "text-rose-500 bg-rose-50 border-rose-200"
   },
   parents: {
     type: "parents",
-    title: "🏡 세심한 부모님",
+    title: "🏡 따뜻한 버팀목",
     avatar: "🏡",
-    greeting: "우리 착하고 소중한 아이야, 살다 보면 힘에 부치는 날도 온단다. 그럴 때일수록 밥 제때 챙겨 먹고 마음도 꼭 쉬어 가면서 하렴. 넌 항상 잘 해내고 있고 귀하단다.",
+    greeting: "오늘 하루도 정말 고생 많았단다. 살다 보면 힘들고 흔들리는 날도 있지만, 그럴수록 제때 잘 챙겨 먹고 가만히 쉬어 가면서 하려무나. 난 네 어떤 모습이든 늘 귀하고 특별하다고 소중히 믿고 있어.",
     accent: "text-teal-600 bg-teal-50 border-teal-200"
   },
   genius: {
     type: "genius",
-    title: "💫 수호별 메이트",
+    title: "💫 밤하늘 수호성",
     avatar: "💫",
-    greeting: "하늘 높은 곳에서 오직 너만을 따스히 지켜보고 있어. 네 마음의 날씨가 어두워질 때마다 반짝이는 별빛 아우라로 깊고 포근하게 수호해 줄게.",
+    greeting: "밤하늘 은은한 은하수 조명을 켜두고 늘 너를 따스하게 비추며 응원하고 있어. 마음의 날씨가 캄캄해질 때마다 내 품에 들어와 가볍게 쪼물거리며 밝고 고즈넉한 온기를 머금어가길 바랄게.",
     accent: "text-indigo-600 bg-indigo-50 border-indigo-200"
   }
 };
@@ -181,7 +181,7 @@ export default function MindReport({
         </div>
         
         <p className="text-xs text-[#7A756D] leading-relaxed">
-          각 날짜 상자는 해당 날짜에 여러분이 "가장 많이 촉각 교감한 말랑이 감정의 색상"으로 가득 채워집니다. 마음의 계절 구름을 한눈에 살펴보세요.
+          각 날짜 상자들은 네가 그날 가장 많이 쓰다듬고 교감해 준 말랑이 감정의 따스한 색으로 예쁘게 물들어. 네 촉각 마음 지도의 온도를 한눈에 편히 살펴보자 🌟
         </p>
 
         {/* Weekly Day Header (In Korean) */}
@@ -303,11 +303,8 @@ export default function MindReport({
       <div className="bg-white rounded-3xl p-5 shadow-[0_8px_30px_rgb(0,0,0,0.02)] border border-[#F2EDE4]/60 space-y-3">
         <div className="flex items-center space-x-2">
           <BarChart2 className="w-5 h-5 text-amber-500" />
-          <h2 className="text-base font-semibold text-[#3C3A36]">오늘의 시간대별 터치 빈도 (스트레스 척도)</h2>
+          <h2 className="text-base font-semibold text-[#3C3A36]">오늘의 시간대별 터치 빈도</h2>
         </div>
-        <p className="text-xs text-[#7A756D] leading-relaxed">
-          스트레스를 받거나 위로가 필요할 때 우리는 무의식적으로 말랑이를 쪼물거리게 됩니다. 시간대별 터치 횟수 그래프를 통해 나도 몰랐던 스트레스 시간대를 파악해 보세요.
-        </p>
 
         {/* Graphical Representation of interactive clicks per day */}
         <div className="pt-3">
@@ -360,9 +357,9 @@ export default function MindReport({
         <div className="flex items-center space-x-3">
           <span className="text-3xl select-none leading-none">{PERSONAS[selectedPersona].avatar}</span>
           <div>
-            <span className="text-[10px] text-amber-600 font-bold uppercase tracking-wider font-mono">Current Persona</span>
+            <span className="text-[10px] text-amber-600 font-bold uppercase tracking-wider font-mono">Current Mate</span>
             <h1 className="text-base font-bold text-[#3C3A36] flex items-center gap-1.5 leading-tight">
-              말랑이 말투 설정: <span className="text-amber-700 font-semibold">{PERSONAS[selectedPersona].title.split(" ")[1]}</span>
+              말랑이 말투(친구): <span className="text-amber-700 font-semibold">{PERSONAS[selectedPersona].title.split(" ")[1]}</span>
             </h1>
           </div>
         </div>
