@@ -65,7 +65,9 @@ export default function MallangiStore({
       {/* Tab Select Pill Slider */}
       <div className="flex bg-[#F2EDE4]/50 p-1 rounded-2xl border border-[#F2EDE4]/20">
         <button
-          onClick={() => setActiveTab("asmr")}
+          onClick={() => {
+            setActiveTab("asmr");
+          }}
           className={`flex-1 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center space-x-1.5 ${
             activeTab === "asmr"
               ? "bg-white text-[#3C3A36] shadow-sm font-extrabold"
@@ -76,7 +78,9 @@ export default function MallangiStore({
           <span>왁스 & 팩 미용 ASMR</span>
         </button>
         <button
-          onClick={() => setActiveTab("items")}
+          onClick={() => {
+            setActiveTab("items");
+          }}
           className={`flex-1 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center space-x-1.5 ${
             activeTab === "items"
               ? "bg-white text-[#3C3A36] shadow-sm font-extrabold"

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence, useSpring, useMotionValue } from "motion/react";
 import { EmotionType, Accessory } from "../types";
+import { triggerHaptic, HAPTIC_PATTERNS } from "../utils/haptics";
 
 // 12 interlocking irregular wax casing shards with sharp polygon breaks
 const WAX_PIECES = [
@@ -307,6 +308,9 @@ export default function MallangiCharacter({
   // POINTER GESTURE HANDLERS
   // -------------------------------------------------------------
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    // Trigger standard squishy haptic vibration on touch
+    triggerHaptic(HAPTIC_PATTERNS.SQUISH);
+
     setIsPressing(true);
     e.currentTarget.setPointerCapture(e.pointerId);
 
@@ -342,6 +346,7 @@ export default function MallangiCharacter({
           }
         });
         setShatteredWaxIds(prev => [...prev, closestPiece.id]);
+        triggerHaptic(25); // Crisp shatter pulse
       }
     }
 
@@ -362,6 +367,7 @@ export default function MallangiCharacter({
           }
         });
         setPoppedBubbleIds(prev => [...prev, closestBubble.id]);
+        triggerHaptic(12); // Cute tiny pop tick
       }
     }
 

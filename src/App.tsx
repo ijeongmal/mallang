@@ -696,25 +696,31 @@ export default function App() {
         <div className="max-w-md mx-auto px-6 flex justify-between items-center text-center">
           
           <button
-            onClick={() => setActiveTab("interact")}
+            onClick={() => {
+              setActiveTab("interact");
+            }}
             className="flex-1 flex flex-col items-center space-y-1 transition-all cursor-pointer text-gray-400 hover:text-gray-600"
             style={{ color: activeTab === "interact" ? "#FF8B94" : undefined, fontWeight: activeTab === "interact" ? "bold" : "normal" }}
           >
             <span className="text-xl">🏡</span>
             <span className="text-[10px] tracking-tight font-sans">메인 홈</span>
           </button>
-
+          
           <button
-            onClick={() => setActiveTab("report")}
+            onClick={() => {
+              setActiveTab("report");
+            }}
             className="flex-1 flex flex-col items-center space-y-1 transition-all cursor-pointer text-gray-400 hover:text-gray-600"
             style={{ color: activeTab === "report" ? "#FF8B94" : undefined, fontWeight: activeTab === "report" ? "bold" : "normal" }}
           >
             <span className="text-xl">📊</span>
             <span className="text-[10px] tracking-tight font-sans">생각 리포트</span>
           </button>
-
+          
           <button
-            onClick={() => setActiveTab("store")}
+            onClick={() => {
+              setActiveTab("store");
+            }}
             className="flex-1 flex flex-col items-center space-y-1 transition-all cursor-pointer text-gray-400 hover:text-gray-600"
             style={{ color: activeTab === "store" ? "#FF8B94" : undefined, fontWeight: activeTab === "store" ? "bold" : "normal" }}
           >
